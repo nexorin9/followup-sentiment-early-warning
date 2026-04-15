@@ -1,0 +1,36 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Data and logs
+# Exclude all data/*.json files, but keep synthetic-followup.json as sample data
+data/*.json
+!data/synthetic-followup.json
+logs/
+*.log
+output/
+final-output/
+
+# Cache
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tmp
+*.temp
+
+# Score (round metadata)
+score.json
+
+# OS
+.DS_Store
+Thumbs.db

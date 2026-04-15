@@ -1,0 +1,422 @@
+[
+  {
+    "patientId": "HR0001",
+    "recordDate": "2026-03-25",
+    "callContent": "患者诉腹部疼痛加剧，比出院时更严重，伴有恶心呕吐",
+    "callerRole": "family",
+    "duration": 139
+  },
+  {
+    "patientId": "HR0002",
+    "recordDate": "2026-03-21",
+    "callContent": "伤口出现红肿热痛，怀疑感染，已自行服用抗生素",
+    "callerRole": "patient",
+    "duration": 157
+  },
+  {
+    "patientId": "HR0003",
+    "recordDate": "2026-03-21",
+    "callContent": "术后持续发热，体温38.5度以上，已持续3天",
+    "callerRole": "family",
+    "duration": 288
+  },
+  {
+    "patientId": "HR0004",
+    "recordDate": "2026-04-05",
+    "callContent": "胸闷气短症状明显加重，轻微活动就喘不上气",
+    "callerRole": "family",
+    "duration": 331
+  },
+  {
+    "patientId": "HR0005",
+    "recordDate": "2026-03-27",
+    "callContent": "切口裂开，有液体渗出，颜色发黄",
+    "callerRole": "patient",
+    "duration": 345
+  },
+  {
+    "patientId": "HR0006",
+    "recordDate": "2026-03-29",
+    "callContent": "头痛剧烈，服用止痛药无法缓解，还伴有呕吐",
+    "callerRole": "patient",
+    "duration": 189
+  },
+  {
+    "patientId": "HR0007",
+    "recordDate": "2026-03-31",
+    "callContent": "下肢水肿明显加重，伴有皮肤发紫",
+    "callerRole": "family",
+    "duration": 226
+  },
+  {
+    "patientId": "HR0008",
+    "recordDate": "2026-03-13",
+    "callContent": "咳嗽加重，咳出黄脓痰，体温升高",
+    "callerRole": "family",
+    "duration": 107
+  },
+  {
+    "patientId": "HR0009",
+    "recordDate": "2026-03-23",
+    "callContent": "患者意识模糊，家属反映比出院时反应迟钝",
+    "callerRole": "family",
+    "duration": 288
+  },
+  {
+    "patientId": "HR0010",
+    "recordDate": "2026-03-12",
+    "callContent": "腹部胀痛明显，不能排气排便，怀疑肠梗阻",
+    "callerRole": "nurse",
+    "duration": 75
+  },
+  {
+    "patientId": "HR0011",
+    "recordDate": "2026-03-24",
+    "callContent": "血糖控制差，血糖仪测出来HI值，伴有口干多饮",
+    "callerRole": "patient",
+    "duration": 168
+  },
+  {
+    "patientId": "HR0012",
+    "recordDate": "2026-04-05",
+    "callContent": "血压波动大，最高到180/110，伴有头晕",
+    "callerRole": "family",
+    "duration": 275
+  },
+  {
+    "patientId": "HR0013",
+    "recordDate": "2026-03-26",
+    "callContent": "术后切口剧烈疼痛，布洛芬无法控制",
+    "callerRole": "family",
+    "duration": 236
+  },
+  {
+    "patientId": "HR0014",
+    "recordDate": "2026-04-03",
+    "callContent": "患者呼吸困难加重，需要端坐呼吸",
+    "callerRole": "family",
+    "duration": 309
+  },
+  {
+    "patientId": "HR0015",
+    "recordDate": "2026-03-27",
+    "callContent": "引流管液体变浑浊，有异味",
+    "callerRole": "family",
+    "duration": 123
+  },
+  {
+    "patientId": "HR0016",
+    "recordDate": "2026-04-03",
+    "callContent": "皮肤出现大面积皮疹，伴有瘙痒",
+    "callerRole": "family",
+    "duration": 302
+  },
+  {
+    "patientId": "HR0017",
+    "recordDate": "2026-04-09",
+    "callContent": "排尿困难，伴有尿痛尿急",
+    "callerRole": "patient",
+    "duration": 140
+  },
+  {
+    "patientId": "HR0018",
+    "recordDate": "2026-03-20",
+    "callContent": "四肢乏力加重，不能独自行走",
+    "callerRole": "patient",
+    "duration": 259
+  },
+  {
+    "patientId": "HR0019",
+    "recordDate": "2026-03-30",
+    "callContent": "伤口部位麻木感消失，改为刺痛",
+    "callerRole": "nurse",
+    "duration": 83
+  },
+  {
+    "patientId": "HR0020",
+    "recordDate": "2026-03-15",
+    "callContent": "体温持续在39度以上，退烧药效果差",
+    "callerRole": "patient",
+    "duration": 155
+  },
+  {
+    "patientId": "MR0001",
+    "recordDate": "2026-04-10",
+    "callContent": "患者诉偶有轻微咳嗽，无明显咳痰，休息后可缓解",
+    "callerRole": "patient",
+    "duration": 196
+  },
+  {
+    "patientId": "MR0002",
+    "recordDate": "2026-04-06",
+    "callContent": "切口周围有些发痒，未见明显红肿",
+    "callerRole": "family",
+    "duration": 236
+  },
+  {
+    "patientId": "MR0003",
+    "recordDate": "2026-03-21",
+    "callContent": "轻微腹胀，食欲一般，大小便正常",
+    "callerRole": "patient",
+    "duration": 155
+  },
+  {
+    "patientId": "MR0004",
+    "recordDate": "2026-03-15",
+    "callContent": "活动后略感气促，休息能缓解",
+    "callerRole": "patient",
+    "duration": 275
+  },
+  {
+    "patientId": "MR0005",
+    "recordDate": "2026-04-09",
+    "callContent": "伤口略有牵扯感，动作大时有不适",
+    "callerRole": "nurse",
+    "duration": 157
+  },
+  {
+    "patientId": "MR0006",
+    "recordDate": "2026-03-28",
+    "callContent": "偶有头痛，程度轻，不影响日常活动",
+    "callerRole": "patient",
+    "duration": 205
+  },
+  {
+    "patientId": "MR0007",
+    "recordDate": "2026-03-21",
+    "callContent": "轻微恶心，食欲稍差，未呕吐",
+    "callerRole": "family",
+    "duration": 164
+  },
+  {
+    "patientId": "MR0008",
+    "recordDate": "2026-03-17",
+    "callContent": "术后有些疲倦，睡眠一般",
+    "callerRole": "patient",
+    "duration": 167
+  },
+  {
+    "patientId": "MR0009",
+    "recordDate": "2026-03-15",
+    "callContent": "下肢久站后有轻微水肿，抬高腿可消退",
+    "callerRole": "patient",
+    "duration": 164
+  },
+  {
+    "patientId": "MR0010",
+    "recordDate": "2026-03-15",
+    "callContent": "体温偶尔37.3度，夜间为主",
+    "callerRole": "patient",
+    "duration": 144
+  },
+  {
+    "patientId": "MR0011",
+    "recordDate": "2026-03-18",
+    "callContent": "轻微腹泻，2-3次/日，水样便",
+    "callerRole": "nurse",
+    "duration": 214
+  },
+  {
+    "patientId": "MR0012",
+    "recordDate": "2026-04-03",
+    "callContent": "排尿略有不畅，尿等待",
+    "callerRole": "patient",
+    "duration": 253
+  },
+  {
+    "patientId": "MR0013",
+    "recordDate": "2026-03-31",
+    "callContent": "术后情绪有些焦虑，睡眠欠佳",
+    "callerRole": "patient",
+    "duration": 283
+  },
+  {
+    "patientId": "MR0014",
+    "recordDate": "2026-04-02",
+    "callContent": "偶发心慌，持续时间短",
+    "callerRole": "patient",
+    "duration": 200
+  },
+  {
+    "patientId": "MR0015",
+    "recordDate": "2026-03-16",
+    "callContent": "关节轻微酸痛，活动后明显",
+    "callerRole": "family",
+    "duration": 58
+  },
+  {
+    "patientId": "MR0016",
+    "recordDate": "2026-03-20",
+    "callContent": "轻微便秘，需要用力排便",
+    "callerRole": "patient",
+    "duration": 81
+  },
+  {
+    "patientId": "MR0017",
+    "recordDate": "2026-03-15",
+    "callContent": "皮肤散在小红点，不痛不痒",
+    "callerRole": "patient",
+    "duration": 121
+  },
+  {
+    "patientId": "MR0018",
+    "recordDate": "2026-03-23",
+    "callContent": "眼睑有些浮肿，下午为主",
+    "callerRole": "patient",
+    "duration": 162
+  },
+  {
+    "patientId": "MR0019",
+    "recordDate": "2026-04-10",
+    "callContent": "轻微耳鸣，不影响听力",
+    "callerRole": "patient",
+    "duration": 175
+  },
+  {
+    "patientId": "MR0020",
+    "recordDate": "2026-04-06",
+    "callContent": "牙龈出血，容易触发",
+    "callerRole": "patient",
+    "duration": 280
+  },
+  {
+    "patientId": "LR0001",
+    "recordDate": "2026-04-04",
+    "callContent": "患者恢复良好，伤口愈合正常，无不适主诉",
+    "callerRole": "nurse",
+    "duration": 67
+  },
+  {
+    "patientId": "LR0002",
+    "recordDate": "2026-03-13",
+    "callContent": "术后恢复顺利，已恢复正常饮食和活动",
+    "callerRole": "patient",
+    "duration": 100
+  },
+  {
+    "patientId": "LR0003",
+    "recordDate": "2026-04-02",
+    "callContent": "患者精神状态好，大小便正常",
+    "callerRole": "family",
+    "duration": 95
+  },
+  {
+    "patientId": "LR0004",
+    "recordDate": "2026-03-16",
+    "callContent": "切口愈合良好，无红肿渗出",
+    "callerRole": "patient",
+    "duration": 175
+  },
+  {
+    "patientId": "LR0005",
+    "recordDate": "2026-04-04",
+    "callContent": "患者已恢复正常工作生活，无明显不适",
+    "callerRole": "family",
+    "duration": 162
+  },
+  {
+    "patientId": "LR0006",
+    "recordDate": "2026-03-12",
+    "callContent": "无发热咳嗽，呼吸道症状消失",
+    "callerRole": "patient",
+    "duration": 65
+  },
+  {
+    "patientId": "LR0007",
+    "recordDate": "2026-04-03",
+    "callContent": "胃肠道恢复良好，食欲正常",
+    "callerRole": "patient",
+    "duration": 85
+  },
+  {
+    "patientId": "LR0008",
+    "recordDate": "2026-04-05",
+    "callContent": "疼痛控制良好，仅轻微不适",
+    "callerRole": "nurse",
+    "duration": 114
+  },
+  {
+    "patientId": "LR0009",
+    "recordDate": "2026-03-20",
+    "callContent": "活动耐力逐步恢复，无胸闷气短",
+    "callerRole": "patient",
+    "duration": 173
+  },
+  {
+    "patientId": "LR0010",
+    "recordDate": "2026-03-28",
+    "callContent": "血压血糖控制平稳",
+    "callerRole": "patient",
+    "duration": 118
+  },
+  {
+    "patientId": "LR0011",
+    "recordDate": "2026-04-01",
+    "callContent": "睡眠质量好，精神状态佳",
+    "callerRole": "family",
+    "duration": 131
+  },
+  {
+    "patientId": "LR0012",
+    "recordDate": "2026-04-09",
+    "callContent": "已停用止痛药，无疼痛主诉",
+    "callerRole": "nurse",
+    "duration": 76
+  },
+  {
+    "patientId": "LR0013",
+    "recordDate": "2026-04-03",
+    "callContent": "伤口缝线已拆除，愈合平整",
+    "callerRole": "nurse",
+    "duration": 41
+  },
+  {
+    "patientId": "LR0014",
+    "recordDate": "2026-03-19",
+    "callContent": "患者心情愉快，配合随访",
+    "callerRole": "family",
+    "duration": 91
+  },
+  {
+    "patientId": "LR0015",
+    "recordDate": "2026-03-18",
+    "callContent": "无恶心呕吐，消化功能正常",
+    "callerRole": "family",
+    "duration": 38
+  },
+  {
+    "patientId": "LR0016",
+    "recordDate": "2026-03-17",
+    "callContent": "四肢活动正常，无麻木无力",
+    "callerRole": "patient",
+    "duration": 151
+  },
+  {
+    "patientId": "LR0017",
+    "recordDate": "2026-03-28",
+    "callContent": "皮肤无皮疹瘙痒等异常",
+    "callerRole": "patient",
+    "duration": 166
+  },
+  {
+    "patientId": "LR0018",
+    "recordDate": "2026-03-12",
+    "callContent": "体重稳定，营养状况良好",
+    "callerRole": "patient",
+    "duration": 99
+  },
+  {
+    "patientId": "LR0019",
+    "recordDate": "2026-03-14",
+    "callContent": "无尿频尿急，排尿正常",
+    "callerRole": "patient",
+    "duration": 139
+  },
+  {
+    "patientId": "LR0020",
+    "recordDate": "2026-04-06",
+    "callContent": "复查各项指标正常",
+    "callerRole": "patient",
+    "duration": 68
+  }
+]

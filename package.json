@@ -1,0 +1,44 @@
+{
+  "name": "followup-sentiment-early-warning",
+  "version": "1.0.0",
+  "description": "出院随访早衰预警系统 - 对出院随访电话文本进行情感分析和症状关键词提取，识别潜在风险信号",
+  "main": "dist/cli.js",
+  "bin": {
+    "followup-warning": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "analyze": "npm run build && node dist/cli.js analyze",
+    "report": "npm run build && node dist/cli.js report",
+    "export": "npm run build && node dist/cli.js export",
+    "generate-data": "ts-node src/data/generate-synthetic.ts"
+  },
+  "keywords": [
+    "followup",
+    "sentiment-analysis",
+    "risk-warning",
+    "healthcare"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.0.0",
+    "ejs": "^3.1.10",
+    "figlet": "^1.11.0",
+    "inquirer": "^9.3.8",
+    "minimatch": "^10.2.5",
+    "papaparse": "^5.4.0",
+    "segmentit": "^2.0.3",
+    "xlsx": "^0.18.0"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/inquirer": "^9.0.9",
+    "@types/node": "^20.11.0",
+    "@types/papaparse": "^5.3.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

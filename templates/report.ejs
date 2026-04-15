@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>出院随访早衰预警报告</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    body { padding: 15px; background-color: #f8f9fa; }
+    @media (max-width: 576px) {
+      body { padding: 10px; }
+    }
+    .stat-card { border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .chart-container { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .chart-container .echarts-container { width: 100%; max-width: 100%; height: 300px; }
+    @media (max-width: 768px) {
+      .chart-container { padding: 15px; margin-bottom: 15px; }
+      .chart-container .echarts-container { height: 250px; }
+    }
+    .table-container { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    @media (max-width: 768px) {
+      .table-container { padding: 15px; }
+    }
+    .high-risk { color: #dc3545; }
+    .moderate-risk { color: #ffc107; }
+    .low-risk { color: #198754; }
+    /* 症状热力图 */
+    .heatmap-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .heatmap-header { display: flex; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+    .heatmap-header-cell { width: 60px; min-width: 60px; text-align: center; font-size: 11px; color: #666; font-weight: bold; }
+    @media (max-width: 768px) {
+      .heatmap-header-cell { width: 50px; min-width: 50px; font-size: 10px; }
+    }
+    .heatmap-row { display: flex; align-items: center; margin-bottom: 2px; flex-wrap: wrap; }
+    .heatmap-row-label { width: 80px; min-width: 80px; font-size: 12px; color: #333; }
+    @media (max-width: 768px) {
+      .heatmap-row-label { width: 60px; min-width: 60px; font-size: 11px; }
+    }
+    .heatmap-cell { width: 60px; min-width: 60px; height: 28px; text-align: center; line-height: 28px; font-size: 11px; border: 1px solid rgba(255,255,255,0.3); margin-right: 1px; border-radius: 2px; }
+    @media (max-width: 768px) {
+      .heatmap-cell { width: 50px; min-width: 50px; height: 24px; line-height: 24px; font-size: 10px; }
+    }
+    /* 导航标签页滚动 */
+    .nav-tabs-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+    .nav-tabs-wrapper::-webkit-scrollbar { height: 4px; }
+    .nav-tabs-wrapper::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+    .nav-tabs { flex-wrap: nowrap; }
+    .nav-tabs .nav-link { white-space: nowrap; }
+    /* 表格响应式 */
+    .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* 统计卡片移动端 */
+    @media (max-width: 576px) {
+      .stat-card { margin-bottom: 10px; }
+    }
+    /* 进度条响应式 */
+    .progress { height: 24px; }
+    @media (max-width: 576px) {
+      .progress { height: 20px; }
+    }
+    /* 标题响应式 */
+    @media (max-width: 576px) {
+      h2 { font-size: 1.5rem; }
+      h5 { font-size: 1rem; }
+    }
+    /* 列布局移动端 */
+    @media (max-width: 768px) {
+      .chart-row { flex-direction: column; }
+      .chart-row .col-md-6 { width: 100%; margin-bottom: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <!-- 标题栏 -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <h2 class="text-center">出院随访早衰预警报告</h2>
+        <p class="text-center text-muted">生成时间: <%= generatedAt %></p>
+      </div>
+    </div>
+
+    <!-- 导航标签页 -->
+    <div class="nav-tabs-wrapper mb-3">
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overviewPane" type="button" role="tab">概览</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="methodology-tab" data-bs-toggle="tab" data-bs-target="#methodologyPane" type="button" role="tab">方法学</button>
+      </li>
+    </ul>
+    </div><!-- 关闭 nav-tabs-wrapper -->
+
+    <!-- 标签页内容 -->
+    <div class="tab-content" id="reportTabContent">
+      <div class="tab-pane fade show active" id="overviewPane" role="tabpanel">
+        <!-- 概览内容 -->
+        <%- statsCards %>
+
+    <!-- 风险分布进度条 -->
+    <%- progress %>
+
+    <!-- 基线对比说明 -->
+    <%- comparison %>
+
+    <!-- 图表区域 -->
+    <div class="row mb-4 chart-row">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <div class="chart-container">
+          <h5 class="mb-3">风险分布</h5>
+          <div id="riskPieChart" class="echarts-container"></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-container">
+          <h5 class="mb-3">高危预警趋势（近7天）</h5>
+          <div id="riskTimeline" class="echarts-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 症状聚合分析 -->
+    <div class="row mb-4" id="symptomAggregation">
+      <div class="col-12">
+        <div class="table-container">
+          <h5 class="mb-3">症状聚合分析</h5>
+          <%- symptomSummaryCards %>
+          <!--  Nav tabs -->
+          <div class="nav-tabs-wrapper mb-3">
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="freq-tab" data-bs-toggle="tab" data-bs-target="#freqPane" type="button" role="tab">症状频率</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="byrisk-tab" data-bs-toggle="tab" data-bs-target="#byriskPane" type="button" role="tab">按风险分层</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="trend-tab" data-bs-toggle="tab" data-bs-target="#trendPane" type="button" role="tab">症状趋势</button>
+            </li>
+          </ul>
+          </div><!-- 关闭 nav-tabs-wrapper -->
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="freqPane" role="tabpanel">
+              <%- symptomFrequencyHtml %>
+            </div>
+            <div class="tab-pane fade" id="byriskPane" role="tabpanel">
+              <%- symptomByRiskHtml %>
+            </div>
+            <div class="tab-pane fade" id="trendPane" role="tabpanel">
+              <div id="symptomTrendChart" class="echarts-container"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 预警列表 -->
+    <div class="row">
+      <div class="col-12">
+        <div class="table-container">
+          <h5 class="mb-3">预警详情列表</h5>
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead class="table-dark">
+                <tr>
+                  <th>患者ID</th>
+                  <th>风险等级</th>
+                  <th>评分</th>
+                  <th>症状关键词</th>
+                  <th>呼叫角色</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="warningTableBody">
+                <%- warningTableRows %>
+              </tbody>
+            </table>
+          </div>
+          <div id="paginationArea" class="mt-3">
+        </div>
+      </div>
+    </div>
+      </div><!-- 关闭 overviewPane -->
+
+      <!-- 方法学标签页 -->
+      <div class="tab-pane fade" id="methodologyPane" role="tabpanel">
+        <%- methodologyHtml %>
+      </div>
+
+    </div><!-- 关闭 tab-content -->
+  </div>
+
+  <!-- 详情弹窗占位符 -->
+  <%- detailModals %>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 风险分布饼图
+    var pieChart = echarts.init(document.getElementById('riskPieChart'));
+    pieChart.setOption({
+      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      legend: { bottom: 10, left: 'center' },
+      series: [{
+        type: 'pie',
+        radius: ['40%', '70%'],
+        avoidLabelOverlap: false,
+        itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
+        label: { show: false },
+        emphasis: { label: { show: true, fontSize: 16, fontWeight: 'bold' } },
+        data: [
+          { value: <%= pieData.high %>, name: '高危', itemStyle: { color: '#dc3545' } },
+          { value: <%= pieData.moderate %>, name: '中危', itemStyle: { color: '#ffc107' } },
+          { value: <%= pieData.low %>, name: '低危', itemStyle: { color: '#198754' } }
+        ]
+      }]
+    });
+
+    // 预警趋势折线图
+    var timelineChart = echarts.init(document.getElementById('riskTimeline'));
+    timelineChart.setOption({
+      tooltip: { trigger: 'axis' },
+      grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: <%- JSON.stringify(timelineData.dates) %>
+      },
+      yAxis: { type: 'value', minInterval: 1 },
+      series: [{
+        name: '高危预警',
+        type: 'line',
+        smooth: true,
+        data: <%- JSON.stringify(timelineData.highCounts) %>,
+        areaStyle: { color: 'rgba(220, 53, 69, 0.3)' },
+        lineStyle: { color: '#dc3545' },
+        itemStyle: { color: '#dc3545' }
+      }]
+    });
+
+    // 详情弹窗函数
+    function showDetail(patientId) {
+      var modal = new bootstrap.Modal(document.getElementById('modal-' + patientId));
+      modal.show();
+    }
+
+    // 响应式
+    window.addEventListener('resize', function() {
+      pieChart.resize();
+      timelineChart.resize();
+      if (window.symptomTrendChart) window.symptomTrendChart.resize();
+    });
+
+    // 症状趋势图
+    var symptomTrendChart = echarts.init(document.getElementById('symptomTrendChart'));
+    window.symptomTrendChart = symptomTrendChart;
+    symptomTrendChart.setOption(<%- JSON.stringify(symptomTrendOptions) %>);
+  </script>
+  <!-- 页脚 -->
+  <footer class="mt-5 pt-4 border-top text-center text-muted">
+    <p class="mb-1">出院随访早衰预警系统 &copy; 2024</p>
+    <p class="small">基于规则引擎的风险评分</p>
+  </footer>
+</body>
+</html>
